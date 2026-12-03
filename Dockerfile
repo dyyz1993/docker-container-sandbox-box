@@ -15,8 +15,8 @@ RUN ARCH=$(case $(dpkg --print-architecture) in amd64) echo "x86_64";; arm64) ec
 # Headful Chrome for sandbox scripts that drive a CDP-enabled browser (e.g. X/Twitter monitors).
 # Kept at the standard /opt/google/chrome path; VOT's bwrap plan binds that directory read-only.
 RUN install -d -m 0755 /etc/apt/keyrings \
-    && curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg \
-    && echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list \
+    && curl -fsSL https://dl.google.com/linux/linux_signing_key.pub -o /etc/apt/keyrings/google-chrome.asc \
+    && echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.asc] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list \
     && apt-get update && apt-get install -y --no-install-recommends google-chrome-stable xvfb xauth python3-websocket fonts-liberation \
     && rm -rf /var/lib/apt/lists/*
 

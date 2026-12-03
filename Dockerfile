@@ -28,7 +28,7 @@ COPY sdk/package.json /tmp/sdk-build/package.json
 COPY sdk/tsup.config.ts /tmp/sdk-build/tsup.config.ts
 COPY sdk/tsconfig.json /tmp/sdk-build/tsconfig.json
 COPY sdk/src/ /tmp/sdk-build/src/
-RUN cd /tmp/sdk-build && npm install --silent && npx tsup && \
+RUN cd /tmp/sdk-build && npm install --silent --legacy-peer-deps && npx tsup && \
     mkdir -p /root/.pi/agent/extensions/sandbox-box/node_modules/@sandbox-box/containers && \
     cp /tmp/sdk-build/dist/index.js /root/.pi/agent/extensions/sandbox-box/node_modules/@sandbox-box/containers/index.js && \
     cp /tmp/sdk-build/dist/index.d.ts /root/.pi/agent/extensions/sandbox-box/node_modules/@sandbox-box/containers/index.d.ts && \
